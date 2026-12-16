@@ -83,7 +83,7 @@ final class CatalogViewController: UIViewController, UITextFieldDelegate {
         page.showsVerticalScrollIndicator = false
         orangeRow.contentInsetAdjustmentBehavior = .never
         orangeRow.showsHorizontalScrollIndicator = false
-        orangeRow.directionalLockEnabled = true
+        orangeRow.isDirectionalLockEnabled = true
         configureLabel(emptyPhones, color: CatalogLayout.orange, size: 16)
         configureLabel(emptyAccessories, color: CatalogLayout.green, size: 16)
     }
