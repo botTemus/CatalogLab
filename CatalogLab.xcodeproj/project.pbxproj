@@ -13,7 +13,27 @@
 		C00100000000000000000029 /* CatalogLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00100000000000000000028 /* CatalogLayout.swift */; };
 		C0010000000000000000002B /* ProductCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0010000000000000000002A /* ProductCard.swift */; };
 		C0010000000000000000002D /* CatalogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0010000000000000000002C /* CatalogViewController.swift */; };
+		C002000000000000000000C9 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000065 /* Profile.swift */; };
+		C002000000000000000000CA /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000066 /* ProfileStore.swift */; };
+		C002000000000000000000CB /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000067 /* SessionStore.swift */; };
+		C002000000000000000000CC /* PhoneValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000068 /* PhoneValidator.swift */; };
+		C002000000000000000000CD /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00200000000000000000069 /* ProfileViewModel.swift */; };
+		C002000000000000000000CE /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0020000000000000000006A /* ProfileView.swift */; };
+		C002000000000000000000CF /* PhoneValidatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0020000000000000000006B /* PhoneValidatorTests.swift */; };
+		C002000000000000000000D0 /* ProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0020000000000000000006C /* ProfileTests.swift */; };
+		C002000000000000000000D1 /* SessionStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0020000000000000000006D /* SessionStoreTests.swift */; };
+		C002000000000000000000D2 /* CatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0020000000000000000006E /* CatalogTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C00200000000000000000199 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C0010000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C00100000000000000000008;
+			remoteInfo = CatalogLab;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		C00100000000000000000020 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -24,10 +44,27 @@
 		C0010000000000000000002A /* ProductCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductCard.swift; sourceTree = "<group>"; };
 		C0010000000000000000002C /* CatalogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogViewController.swift; sourceTree = "<group>"; };
 		C00100000000000000000003 /* CatalogLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CatalogLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C00200000000000000000065 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		C00200000000000000000066 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		C00200000000000000000067 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		C00200000000000000000068 /* PhoneValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneValidator.swift; sourceTree = "<group>"; };
+		C00200000000000000000069 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		C0020000000000000000006A /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		C0020000000000000000006B /* PhoneValidatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneValidatorTests.swift; sourceTree = "<group>"; };
+		C0020000000000000000006C /* ProfileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTests.swift; sourceTree = "<group>"; };
+		C0020000000000000000006D /* SessionStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStoreTests.swift; sourceTree = "<group>"; };
+		C0020000000000000000006E /* CatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogTests.swift; sourceTree = "<group>"; };
+		C00200000000000000000191 /* CatalogLabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CatalogLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		C00100000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C00200000000000000000193 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = ();
@@ -40,6 +77,7 @@
 			isa = PBXGroup;
 			children = (
 				C00100000000000000000006 /* CatalogLab */,
+				C0020000000000000000012F /* CatalogLabTests */,
 				C00100000000000000000007 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -50,6 +88,7 @@
 				C00100000000000000000020 /* AppDelegate.swift */,
 				C00100000000000000000030 /* Models */,
 				C00100000000000000000031 /* Services */,
+				C0020000000000000000012D /* Validation */,
 				C00100000000000000000032 /* UI */,
 			);
 			path = CatalogLab;
@@ -57,7 +96,7 @@
 		};
 		C00100000000000000000007 /* Products */ = {
 			isa = PBXGroup;
-			children = (C00100000000000000000003 /* CatalogLab.app */,);
+			children = (C00100000000000000000003 /* CatalogLab.app */, C00200000000000000000191 /* CatalogLabTests.xctest */,);
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -65,6 +104,7 @@
 			isa = PBXGroup;
 			children = (
 				C00100000000000000000022 /* Catalog.swift */,
+				C00200000000000000000065 /* Profile.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -74,6 +114,8 @@
 			children = (
 				C00100000000000000000024 /* CatalogAPI.swift */,
 				C00100000000000000000026 /* AccountStore.swift */,
+				C00200000000000000000066 /* ProfileStore.swift */,
+				C00200000000000000000067 /* SessionStore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -84,8 +126,37 @@
 				C00100000000000000000028 /* CatalogLayout.swift */,
 				C0010000000000000000002A /* ProductCard.swift */,
 				C0010000000000000000002C /* CatalogViewController.swift */,
+				C0020000000000000000012E /* Profile */,
 			);
 			path = UI;
+			sourceTree = "<group>";
+		};
+		C0020000000000000000012D /* Validation */ = {
+			isa = PBXGroup;
+			children = (
+				C00200000000000000000068 /* PhoneValidator.swift */,
+			);
+			path = Validation;
+			sourceTree = "<group>";
+		};
+		C0020000000000000000012E /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				C00200000000000000000069 /* ProfileViewModel.swift */,
+				C0020000000000000000006A /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		C0020000000000000000012F /* CatalogLabTests */ = {
+			isa = PBXGroup;
+			children = (
+				C0020000000000000000006B /* PhoneValidatorTests.swift */,
+				C0020000000000000000006C /* ProfileTests.swift */,
+				C0020000000000000000006D /* SessionStoreTests.swift */,
+				C0020000000000000000006E /* CatalogTests.swift */,
+			);
+			path = CatalogLabTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -106,6 +177,21 @@
 			productReference = C00100000000000000000003 /* CatalogLab.app */;
 			productType = "com.apple.product-type.application";
 		};
+		C00200000000000000000190 /* CatalogLabTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00200000000000000000195 /* Build configuration list for PBXNativeTarget "CatalogLabTests" */;
+			buildPhases = (
+				C00200000000000000000192 /* Sources */,
+				C00200000000000000000193 /* Frameworks */,
+				C00200000000000000000194 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (C00200000000000000000198 /* PBXTargetDependency */,);
+			name = CatalogLabTests;
+			productName = CatalogLabTests;
+			productReference = C00200000000000000000191 /* CatalogLabTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -116,6 +202,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					C00100000000000000000008 = { CreatedOnToolsVersion = 14.3; };
+					C00200000000000000000190 = { CreatedOnToolsVersion = 16.0; TestTargetID = C00100000000000000000008; };
 				};
 			};
 			buildConfigurationList = C0010000000000000000000E;
@@ -127,12 +214,18 @@
 			productRefGroup = C00100000000000000000007 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (C00100000000000000000008 /* CatalogLab */,);
+			targets = (C00100000000000000000008 /* CatalogLab */, C00200000000000000000190 /* CatalogLabTests */,);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C00100000000000000000010 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C00200000000000000000194 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = ();
@@ -152,10 +245,35 @@
 				C00100000000000000000029 /* CatalogLayout.swift in Sources */,
 				C0010000000000000000002B /* ProductCard.swift in Sources */,
 				C0010000000000000000002D /* CatalogViewController.swift in Sources */,
+				C002000000000000000000C9 /* Profile.swift in Sources */,
+				C002000000000000000000CA /* ProfileStore.swift in Sources */,
+				C002000000000000000000CB /* SessionStore.swift in Sources */,
+				C002000000000000000000CC /* PhoneValidator.swift in Sources */,
+				C002000000000000000000CD /* ProfileViewModel.swift in Sources */,
+				C002000000000000000000CE /* ProfileView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C00200000000000000000192 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C002000000000000000000CF /* PhoneValidatorTests.swift in Sources */,
+				C002000000000000000000D0 /* ProfileTests.swift in Sources */,
+				C002000000000000000000D1 /* SessionStoreTests.swift in Sources */,
+				C002000000000000000000D2 /* CatalogTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C00200000000000000000198 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C00100000000000000000008 /* CatalogLab */;
+			targetProxy = C00200000000000000000199 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		C0010000000000000000000B /* Debug */ = {
@@ -219,6 +337,36 @@
 			};
 			name = Release;
 		};
+		C00200000000000000000196 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.cataloglab.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CatalogLab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CatalogLab";
+			};
+			name = Debug;
+		};
+		C00200000000000000000197 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.cataloglab.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CatalogLab.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CatalogLab";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -231,6 +379,12 @@
 		C0010000000000000000000F = {
 			isa = XCConfigurationList;
 			buildConfigurations = (C0010000000000000000000D, C00100000000000000000011,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00200000000000000000195 /* Build configuration list for PBXNativeTarget "CatalogLabTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (C00200000000000000000196 /* Debug */, C00200000000000000000197 /* Release */,);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
