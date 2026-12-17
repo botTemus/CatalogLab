@@ -5,10 +5,15 @@ import UIKit
 
 @MainActor
 struct ProfileView: View {
+    private enum InputField: Hashable {
+        case firstName, lastName, phoneNumber, notes
+    }
+
     @ObservedObject var model: ProfileViewModel
     @State private var selectedPhoto: PhotosPickerItem?
     @State private var firstName: String
     @State private var lastName: String
+    @FocusState private var focusedField: InputField?
 
     private let blue = Color(uiColor: CatalogLayout.blue)
 
@@ -59,7 +64,7 @@ struct ProfileView: View {
                     .font(.subheadline)
                 }
 
-                field("Имя", text: $firstName, contentType: .givenName, capitalization: .words)
+                field("Имя", text: $firstName, focus: .firstName, contentType: .givenName, capitalization: .words)
                     .onChange(of: firstName) { value in
                         let limited = Profile.limitedName(value)
                         if model.firstName != limited {
@@ -71,7 +76,7 @@ struct ProfileView: View {
                         }
                     }
 
-                field("Фамилия", text: $lastName, contentType: .familyName, capitalization: .words)
+                field("Фамилия", text: $lastName, focus: .lastName, contentType: .familyName, capitalization: .words)
                     .onChange(of: lastName) { value in
                         let limited = Profile.limitedName(value)
                         if model.lastName != limited {
@@ -84,7 +89,7 @@ struct ProfileView: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     let invalid = !model.phoneNumber.isEmpty && !model.isPhoneValid
-                    field("Номер телефона", text: $model.phoneNumber, invalid: invalid,
+                    field("Номер телефона", text: $model.phoneNumber, focus: .phoneNumber, invalid: invalid,
                           keyboard: .phonePad, contentType: .telephoneNumber, capitalization: .never)
 
                     if invalid {
@@ -100,6 +105,7 @@ struct ProfileView: View {
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(blue)
                     TextEditor(text: $model.notes)
+                        .focused($focusedField, equals: .notes)
                         .frame(minHeight: 160)
                         .padding(8)
                         .overlay {
@@ -144,7 +150,7 @@ struct ProfileView: View {
     }
 
     private func field(
-        _ title: String, text: Binding<String>, invalid: Bool = false,
+        _ title: String, text: Binding<String>, focus: InputField, invalid: Bool = false,
         keyboard: UIKeyboardType = .default, contentType: UITextContentType? = nil,
         capitalization: TextInputAutocapitalization = .sentences
     ) -> some View {
@@ -153,6 +159,7 @@ struct ProfileView: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(invalid ? Color.red : blue)
             TextField(title, text: text)
+                .focused($focusedField, equals: focus)
                 .keyboardType(keyboard)
                 .textContentType(contentType)
                 .textInputAutocapitalization(capitalization)
@@ -162,6 +169,14 @@ struct ProfileView: View {
                     RoundedRectangle(cornerRadius: 14)
                         .stroke(invalid ? Color.red : blue, lineWidth: 1.5)
                 }
+
+            if focusedField == focus,
+               (focus == .firstName || focus == .lastName),
+               text.wrappedValue.count >= Profile.nameLimit {
+                Text("Максимум \(Profile.nameLimit) символов")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 }
