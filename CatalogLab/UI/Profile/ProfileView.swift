@@ -7,8 +7,16 @@ import UIKit
 struct ProfileView: View {
     @ObservedObject var model: ProfileViewModel
     @State private var selectedPhoto: PhotosPickerItem?
+    @State private var firstName: String
+    @State private var lastName: String
 
     private let blue = Color(uiColor: CatalogLayout.blue)
+
+    init(model: ProfileViewModel) {
+        self.model = model
+        _firstName = State(initialValue: model.firstName)
+        _lastName = State(initialValue: model.lastName)
+    }
 
     var body: some View {
         ScrollView {
@@ -51,9 +59,28 @@ struct ProfileView: View {
                     .font(.subheadline)
                 }
 
-                field("Имя", text: $model.firstName, contentType: .givenName, capitalization: .words)
+                field("Имя", text: $firstName, contentType: .givenName, capitalization: .words)
+                    .onChange(of: firstName) { value in
+                        let limited = Profile.limitedName(value)
+                        if model.firstName != limited {
+                            model.firstName = limited
+                        }
+                        // Reset the actual text even when the saved name has not changed.
+                        if value != model.firstName {
+                            firstName = model.firstName
+                        }
+                    }
 
-                field("Фамилия", text: $model.lastName, contentType: .familyName, capitalization: .words)
+                field("Фамилия", text: $lastName, contentType: .familyName, capitalization: .words)
+                    .onChange(of: lastName) { value in
+                        let limited = Profile.limitedName(value)
+                        if model.lastName != limited {
+                            model.lastName = limited
+                        }
+                        if value != model.lastName {
+                            lastName = model.lastName
+                        }
+                    }
 
                 VStack(alignment: .leading, spacing: 6) {
                     let invalid = !model.phoneNumber.isEmpty && !model.isPhoneValid
